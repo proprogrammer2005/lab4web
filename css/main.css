@@ -130,6 +130,10 @@ h1 {
   background: white;
   box-shadow: 0 2px 12px rgba(0,0,0,0.05);
   cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
 }
 
 .information {
@@ -155,12 +159,6 @@ h1 {
 hr {
   margin: 16px;
   border: 1px solid #EAECF0;
-}
-
-.card {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .card.visible {
@@ -196,4 +194,46 @@ hr {
 .card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 24px;
+  gap: 10px;
+}
+
+.actions button {
+  background: #F2F4F7;
+  border: none;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #667085;
+  transition: all 0.2s;
+}
+
+.actions button:hover {
+  background: #E4E7EC;
+  transform: scale(1.1);
+}
+
+.card.favorite .btn-fav {
+  color: #FDB022;
+  fill: #FDB022;
+  background: #FEF0C7;
+}
+
+.btn-del:hover {
+  background: #FEE4E2;
+  color: #D92D20;
+}
+
+.card.deleted .btn-del {
+  background: #D1FADF;
+  color: #039855;
 }
